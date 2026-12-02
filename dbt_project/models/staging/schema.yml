@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_customers
-    description: Cleaned customer data from the raw source.
+    description: Cleaned customer data from the raw source. One row per customer.
     columns:
       - name: customer_id
         description: Unique identifier for a customer.
@@ -11,18 +11,27 @@ models:
           - unique
 
       - name: customer_name
+        description: Customer name.
         tests:
           - not_null
 
+      - name: country
+        description: Country associated with the customer.
+
+      - name: signup_date
+        description: Date when the customer signed up.
+
   - name: stg_payments
-    description: Cleaned payment transaction data.
+    description: Cleaned payment transaction data. One row per payment transaction.
     columns:
       - name: payment_id
+        description: Unique identifier for a payment transaction.
         tests:
           - not_null
           - unique
 
       - name: customer_id
+        description: Identifier of the customer associated with the payment.
         tests:
           - not_null
           - relationships:
@@ -31,11 +40,14 @@ models:
                 field: customer_id
 
       - name: payment_status
+        description: Current status of the payment transaction.
         tests:
           - accepted_values:
               arguments:
                 values: ['paid', 'failed', 'refunded']
+
       - name: subscription_id
+        description: Identifier of the subscription associated with the payment.
         tests:
           - not_null
           - relationships:
@@ -44,13 +56,15 @@ models:
                 field: subscription_id
 
   - name: stg_subscriptions
-    description: Cleaned subscription data.
+    description: Cleaned subscription data. One row per subscription.
     columns:
       - name: subscription_id
+        description: Unique identifier for a subscription.
         tests:
           - not_null
           - unique
 
       - name: customer_id
+        description: Identifier of the customer associated with the subscription.
         tests:
           - not_null

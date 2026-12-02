@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: fct_payments
+    description: Analytics-ready payment transactions enriched with customer and subscription attributes. One row per payment transaction.
+    columns:
+      - name: payment_id
+        description: Unique identifier for the payment transaction.
+
+      - name: subscription_id
+        description: Identifier of the subscription associated with the payment.
+
+      - name: customer_id
+        description: Identifier of the customer associated with the payment.
+
+      - name: customer_name
+        description: Name of the customer associated with the payment.
+
+      - name: country
+        description: Country associated with the customer.
+
+      - name: plan_name
+        description: Name of the subscription plan associated with the payment.
+
+      - name: monthly_price
+        description: Monthly price of the associated subscription plan.
+
+      - name: payment_date
+        description: Date on which the payment transaction occurred.
+
+      - name: amount
+        description: Monetary amount of the payment transaction.
+
+      - name: payment_status
+        description: Current status of the payment transaction.
