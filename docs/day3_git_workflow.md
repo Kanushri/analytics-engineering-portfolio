@@ -10,7 +10,7 @@ Typical workflow:
 4. Stage changes using `git add`
 5. Commit changes using `git commit`
 6. Push the feature branch
-7. Create a Pull Request
+7. Create a Pull Request (PR)
 8. Review the changes
 9. Merge into `main`
 10. Pull the latest `main` locally
