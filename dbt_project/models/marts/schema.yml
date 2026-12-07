@@ -33,3 +33,42 @@ models:
 
       - name: payment_status
         description: Current status of the payment transaction.
+
+  - name: dim_country
+    description: Country dimension containing standardized country codes, names, and geographic regions.
+    columns:
+      - name: country_code
+        description: Two-letter country code. Unique identifier for each country.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: country_name
+        description: Full name of the country.
+        data_tests:
+          - not_null
+
+      - name: region
+        description: Geographic region to which the country belongs.
+        data_tests:
+          - not_null
+
+seeds:
+  - name: country_codes
+    description: Static reference dataset mapping country codes to country names and geographic regions.
+    columns:
+      - name: country_code
+        description: Two-letter country code.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: country_name
+        description: Full name of the country.
+        data_tests:
+          - not_null
+
+      - name: region
+        description: Geographic region associated with the country.
+        data_tests:
+          - not_null
