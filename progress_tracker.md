@@ -10,3 +10,4 @@
 | 8   | dbt Documentation & Lineage | ✅     | Model and column descriptions, grain, YAML documentation, documentation generation, lineage DAG                         |
 | 9   | dbt Seeds & Reference Data  | ✅     | Created CSV seed, loaded into PostgreSQL, built `dim_country` using `ref()`, added documentation and 8 data-quality tests, verified lineage DAG |
 | 10  | dbt Snapshots & SCD Type 2 | ✅ | Created subscription snapshot using check strategy, configured unique_key and check_cols, captured plan/price and status changes, preserved historical versions, queried current and historical records, validated 6 total versions (4 current, 2 historical) |
+| 11 | dbt Sources & Freshness | ✅ | Configured source freshness using loaded_at_field, implemented warning and error thresholds, simulated stale data (WARN and ERROR STALE), restored freshness, and validated source monitoring behaviour |
