@@ -16,3 +16,5 @@ models:
 
     marts:
       +materialized: table
+vars:
+  premium_price_threshold: 2500
